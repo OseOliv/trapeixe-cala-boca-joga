@@ -1,0 +1,432 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #0d1117 0%, #161b22 100%);
+    min-height: 100vh;
+    color: #e6edf3;
+}
+
+.main-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #2d1b4e 50%, #1a1a2e 100%);
+    padding: 40px 20px;
+    text-align: center;
+    position: relative;
+    border-bottom: 2px solid #30363d;
+    flex-shrink: 0;
+}
+
+.main-header .header-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.main-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.15) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.main-header h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 8px;
+    position: relative;
+    display: inline-block;
+    background: linear-gradient(135deg, #58a6ff 0%, #bc8cff 50%, #f778ba 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 4px 20px rgba(139, 92, 246, 0.4));
+}
+
+.main-header h1::before {
+    content: '⚓';
+    position: absolute;
+    left: -45px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.8rem;
+    animation: anchorSwing 3s ease-in-out infinite;
+    -webkit-text-fill-color: initial;
+}
+
+.main-header h1::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #8b5cf6, transparent);
+    border-radius: 2px;
+}
+
+.main-header .subtitle {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #e6edf3;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.3) 0%, rgba(59, 130, 246, 0.3) 100%);
+    padding: 10px 25px;
+    border-radius: 25px;
+    display: inline-block;
+    border: 1px solid rgba(139, 92, 246, 0.4);
+}
+
+@keyframes anchorSwing {
+    0%, 100% { transform: translateY(-50%) rotate(-5deg); }
+    50% { transform: translateY(-50%) rotate(5deg); }
+}
+
+.content-layout {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 280px;
+    background: #0d1117;
+    border-right: 1px solid #30363d;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.sidebar-header {
+    padding: 18px 20px;
+    border-bottom: 1px solid #30363d;
+    background: #161b22;
+    flex-shrink: 0;
+}
+
+.sidebar-header h2 {
+    font-size: 0.8rem;
+    color: #8b949e;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.episodio-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    max-height: 500px;
+}
+
+.episodio-item {
+    background: #21262d;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    min-height: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.episodio-item:hover {
+    background: #30363d;
+    transform: translateY(-2px);
+}
+
+.episodio-item.active {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(59, 130, 246, 0.2) 100%);
+    border-color: #8b5cf6;
+}
+
+.episodio-item h3 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #e6edf3;
+    margin-bottom: 5px;
+}
+
+.episodio-item p {
+    font-size: 0.7rem;
+    color: #8b949e;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.video-area {
+    flex: 1;
+    padding: 25px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(180deg, #161b22 0%, #0d1117 100%);
+    overflow-y: auto;
+}
+
+.episodio-title {
+    text-align: center;
+    margin-bottom: 20px;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+}
+
+.episodio-title.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.episodio-title h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #e6edf3;
+}
+
+.iframe-wrapper {
+    width: 100%;
+    max-width: 850px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #30363d;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    flex-shrink: 0;
+}
+
+iframe {
+    width: 100%;
+    height: 480px;
+    border: none;
+    display: block;
+    background: #000;
+}
+
+.description {
+    width: 100%;
+    max-width: 850px;
+    margin-top: 20px;
+    padding: 15px 0;
+    border-top: 1px solid #30363d;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+
+.description.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.description h3 {
+    color: #8b949e;
+    margin-bottom: 8px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.description p {
+    color: #c9d1d9;
+    line-height: 1.6;
+    font-size: 0.85rem;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0d1117;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #30363d;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #484f58;
+}
+
+@media (max-width: 900px) {
+    .content-layout {
+        flex-direction: column;
+        overflow-x: hidden;
+    }
+    
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #30363d;
+        flex-shrink: 0;
+    }
+    
+    .sidebar-header {
+        padding: 10px 15px;
+        flex-shrink: 0;
+    }
+    
+    .sidebar-header h2 {
+        font-size: 0.7rem;
+    }
+    
+    .episodio-list {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 8px 12px;
+        gap: 8px;
+        flex-shrink: 0;
+        width: 100%;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .episodio-item {
+        width: 160px;
+        flex-shrink: 0;
+        flex-grow: 0;
+        margin-bottom: 0;
+        padding: 8px 12px;
+        box-sizing: border-box;
+    }
+    
+    .episodio-item h3 {
+        font-size: 0.8rem;
+    }
+    
+    .episodio-item p {
+        font-size: 0.7rem;
+    }
+    
+    .video-area {
+        padding: 20px 15px;
+        overflow-y: auto;
+        flex: 1;
+        min-height: 50vh;
+    }
+    
+    .main-header h1 {
+        font-size: 2rem;
+        letter-spacing: 4px;
+    }
+    
+    .main-header h1::before {
+        display: none;
+    }
+    
+    .main-header h1::after {
+        width: 30%;
+    }
+    
+    .main-header .subtitle {
+        font-size: 0.8rem;
+        padding: 8px 18px;
+        letter-spacing: 2px;
+    }
+    
+    .iframe-wrapper {
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    iframe {
+        width: 100%;
+        height: 350px;
+    }
+    
+    .episodio-title h2 {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .main-header {
+        padding: 25px 15px;
+    }
+    
+    .main-header h1 {
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+    }
+    
+    .main-header .subtitle {
+        font-size: 0.7rem;
+        padding: 6px 14px;
+        letter-spacing: 1px;
+    }
+    
+    .main-header .header-content {
+        gap: 20px;
+    }
+    
+    .sidebar {
+        flex-shrink: 0;
+    }
+    
+    .episodio-item {
+        width: 150px;
+        padding: 8px 12px;
+    }
+    
+    .episodio-item h3 {
+        font-size: 0.75rem;
+        margin-bottom: 3px;
+    }
+    
+    .episodio-item p {
+        font-size: 0.65rem;
+    }
+    
+    .video-area {
+        padding: 15px 10px;
+        flex: 1;
+    }
+    
+    iframe {
+        height: 280px;
+        border-radius: 8px;
+    }
+    
+    .iframe-wrapper {
+        border-radius: 8px;
+    }
+    
+    .episodio-title h2 {
+        font-size: 1rem;
+    }
+    
+    .description p {
+        font-size: 0.8rem;
+    }
+}

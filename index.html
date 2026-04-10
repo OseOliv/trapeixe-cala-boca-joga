@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trapeixe</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="main-container">
+      <header class="main-header">
+        <div class="header-content">
+          <h1>Taverna do Trapeixe</h1>
+          <p class="subtitle">Cala a boca e joga!</p>
+        </div>
+      </header>
+
+      <div class="content-layout">
+        <aside class="sidebar">
+          <div class="sidebar-header">
+            <h2>Episódios</h2>
+          </div>
+          <div class="episodio-list" id="episodioList"></div>
+        </aside>
+
+        <main class="video-area">
+          <div class="episodio-title" id="episodioTitle"></div>
+
+          <div class="iframe-wrapper">
+            <iframe id="episodioFrame" allow="autoplay"></iframe>
+          </div>
+
+          <div class="description" id="descricao">
+            <h3>Descrição</h3>
+            <p id="descricaoTexto"></p>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
